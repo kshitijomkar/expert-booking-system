@@ -1,0 +1,301 @@
+/* ==========================================================================
+   EXPERTBOOK DESIGN SYSTEM & ARCHITECTURE
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* 1. COLOR TOKENS (Human-Centric Monochrome & Lavender) */
+  --color-bg-base: #FCFCFD;       /* Softest off-white for page background */
+  --color-bg-surface: #FFFFFF;    /* Pure white for cards/nav */
+  
+  --color-text-main: #18181B;     /* Zinc 900 - High contrast but softer than pure black */
+  --color-text-muted: #71717A;    /* Zinc 500 - Legible secondary text */
+  --color-text-inverse: #FFFFFF;
+  
+  --color-accent-primary: #8B5CF6; /* Violet 500 */
+  --color-accent-hover: #7C3AED;   /* Violet 600 */
+  --color-accent-subtle: #F5F3FF;  /* Violet 50 */
+  
+  --color-border-default: #E4E4E7; /* Zinc 200 */
+  --color-border-hover: #D4D4D8;   /* Zinc 300 */
+  
+  --color-error: #EF4444;
+  --color-error-bg: #FEF2F2;
+
+  /* 2. SPACING TOKENS (Strict 8pt Grid System) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* 3. TYPOGRAPHY TOKENS */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem;   /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.5rem;   /* 24px */
+
+  /* 4. GEOMETRY & SHADOW TOKENS */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-subtle: 0 2px 8px rgba(24, 24, 27, 0.04);
+  --shadow-hover: 0 12px 32px rgba(139, 92, 246, 0.08);
+  
+  /* 5. ANIMATION TOKENS */
+  --transition-fast: 0.15s ease-out;
+  --transition-smooth: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   GLOBAL RESETS & BASE
+   ========================================================================== */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { 
+  background-color: var(--color-bg-base); 
+  color: var(--color-text-main); 
+  font-family: var(--font-family);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased; 
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   LAYOUT ARCHITECTURE
+   ========================================================================== */
+
+.app-container { 
+  max-width: 800px; 
+  margin: 0 auto; 
+  min-height: 100vh; 
+  display: flex; 
+  flex-direction: column; 
+}
+
+.main-content { 
+  padding: var(--space-2xl) var(--space-lg); 
+  flex: 1; 
+  width: 100%;
+}
+
+/* Navbar */
+.navbar { 
+  background: rgba(255, 255, 255, 0.9); 
+  backdrop-filter: blur(12px); 
+  -webkit-backdrop-filter: blur(12px);
+  padding: var(--space-md) var(--space-lg); 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  border-bottom: 1px solid var(--color-border-default); 
+  position: sticky; 
+  top: 0; 
+  z-index: 100; 
+}
+
+.navbar h1 { font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.02em; }
+.nav-links { display: flex; gap: var(--space-lg); }
+.nav-link { 
+  text-decoration: none; 
+  color: var(--color-text-muted); 
+  font-size: var(--text-sm); 
+  font-weight: 500; 
+  transition: color var(--transition-fast); 
+}
+.nav-link:hover { color: var(--color-text-main); }
+
+/* ==========================================================================
+   TYPOGRAPHY HIERARCHY
+   ========================================================================== */
+
+.page-title { 
+  font-size: var(--text-xl); 
+  font-weight: 600; 
+  letter-spacing: -0.02em; 
+  margin-bottom: var(--space-sm); 
+}
+
+.page-subtitle { 
+  color: var(--color-text-muted); 
+  font-size: var(--text-base); 
+  margin-bottom: var(--space-xl); 
+}
+
+/* ==========================================================================
+   UI COMPONENTS (Uniform Elements)
+   ========================================================================== */
+
+/* Cards */
+.expert-card { 
+  background: var(--color-bg-surface); 
+  padding: var(--space-lg); 
+  margin-bottom: var(--space-md); 
+  border-radius: var(--radius-lg); 
+  border: 1px solid var(--color-border-default); 
+  box-shadow: var(--shadow-subtle);
+  cursor: pointer; 
+  transition: all var(--transition-smooth); 
+}
+.expert-card:hover { 
+  border-color: var(--color-accent-primary); 
+  box-shadow: var(--shadow-hover); 
+  transform: translateY(-2px);
+}
+.expert-card h3 { font-size: var(--text-lg); font-weight: 600; margin-bottom: var(--space-xs); }
+.expert-card p { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+/* Forms & Inputs */
+.input-group { margin-bottom: var(--space-lg); }
+.input-group label { 
+  display: block; 
+  margin-bottom: var(--space-sm); 
+  font-size: var(--text-sm); 
+  font-weight: 500; 
+  color: var(--color-text-muted); 
+}
+.form-input { 
+  width: 100%; 
+  padding: var(--space-md); 
+  background: var(--color-bg-surface); 
+  border: 1px solid var(--color-border-default); 
+  border-radius: var(--radius-md); 
+  font-size: var(--text-base); 
+  color: var(--color-text-main); 
+  transition: all var(--transition-fast); 
+  outline: none; 
+}
+.form-input:hover { border-color: var(--color-border-hover); }
+.form-input:focus { 
+  border-color: var(--color-accent-primary); 
+  box-shadow: 0 0 0 3px var(--color-accent-subtle); 
+}
+.error-text { 
+  color: var(--color-error); 
+  font-size: var(--text-sm); 
+  margin-top: var(--space-sm); 
+  display: block; 
+  font-weight: 500;
+}
+
+/* Buttons */
+.btn { 
+  background: var(--color-text-main); 
+  color: var(--color-text-inverse); 
+  border: none; 
+  padding: var(--space-md) var(--space-lg); 
+  border-radius: var(--radius-md); 
+  font-size: var(--text-base); 
+  font-weight: 500; 
+  cursor: pointer; 
+  transition: all var(--transition-fast); 
+  width: 100%; 
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+.btn:hover:not(:disabled) { 
+  background: var(--color-accent-primary); 
+  transform: scale(0.99); /* Tactile press effect */
+}
+.btn:disabled { 
+  background: var(--color-border-default); 
+  color: var(--color-text-muted);
+  cursor: not-allowed; 
+}
+
+.btn-outline { 
+  background: transparent; 
+  color: var(--color-text-main); 
+  border: 1px solid var(--color-border-default); 
+}
+.btn-outline:hover { 
+  background: var(--color-bg-surface); 
+  border-color: var(--color-text-muted); 
+}
+
+/* Time Slots (Inherits Button Metrics) */
+.slots-title { 
+  font-size: var(--text-base); 
+  font-weight: 500; 
+  color: var(--color-text-muted); 
+  margin: var(--space-xl) 0 var(--space-md) 0; 
+  border-bottom: 1px solid var(--color-border-default); 
+  padding-bottom: var(--space-sm);
+}
+.date-group { margin-bottom: var(--space-xl); }
+.date-group h4 { 
+  font-size: var(--text-sm); 
+  font-weight: 600; 
+  margin-bottom: var(--space-md); 
+  color: var(--color-text-main); 
+}
+.slots-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); 
+  gap: var(--space-sm); 
+}
+.slot-btn { 
+  padding: 10px var(--space-sm); 
+  border: 1px solid var(--color-border-default); 
+  border-radius: var(--radius-sm); 
+  background: var(--color-bg-surface); 
+  cursor: pointer; 
+  font-weight: 500; 
+  font-size: var(--text-sm);
+  color: var(--color-text-main);
+  transition: all var(--transition-fast); 
+}
+.slot-btn.available:hover { 
+  border-color: var(--color-accent-primary); 
+  color: var(--color-accent-hover);
+  background: var(--color-accent-subtle);
+}
+.slot-btn.booked { 
+  background: var(--color-bg-base); 
+  color: var(--color-text-muted); 
+  text-decoration: line-through; 
+  cursor: not-allowed; 
+  border-color: transparent; 
+}
+
+/* Badges & Utilities */
+.badge { 
+  padding: 4px var(--space-sm); 
+  border-radius: var(--radius-sm); 
+  font-size: 12px; 
+  font-weight: 500; 
+}
+.badge.pending { background: #FFFBEB; color: #B45309; }
+.badge.confirmed { background: var(--color-accent-subtle); color: var(--color-accent-hover); }
+
+.back-btn { 
+  background: none; 
+  border: none; 
+  color: var(--color-text-muted); 
+  cursor: pointer; 
+  font-size: var(--text-sm); 
+  font-weight: 500; 
+  margin-bottom: var(--space-lg); 
+  transition: color var(--transition-fast); 
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.back-btn:hover { color: var(--color-text-main); }
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Media Queries)
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .main-content { padding: var(--space-lg) var(--space-md); }
+  .slots-grid { grid-template-columns: repeat(2, 1fr); }
+  .page-title { font-size: 1.25rem; }
+  .expert-card { padding: var(--space-md); }
+}
